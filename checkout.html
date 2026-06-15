@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&G | Finalizar Compra</title>
+    <link rel="stylesheet" href="style.css?v=105">
+    
+    <style>
+        header .logo, 
+        header .logo div,
+        header nav a {
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        header nav a.active {
+            border-bottom: 2px solid #ff0033 !important;
+        }
+        input, select, .card {
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 9999 !important;
+        }
+    </style>
+</head>
+<body>
+    <header style="
+        background-color: rgba(14, 14, 17, 0.95);
+        border-bottom: 1px solid var(--industrial-grey);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    ">
+        <div class="logo" style="font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;">GRUNGE & GRIME</div>
+        <nav style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="lineup.html">Line-up</a>
+            <a href="food.html">Food Court</a>
+            <a href="merch.html">Merch</a>
+            <a href="bilhetes.html" class="active">Bilhetes</a>
+        </nav>
+    </header>
+
+    <main class="content" style="max-width: 600px; margin: 0 auto; padding: 20px 15px; position: relative; z-index: 10;">
+        <h2>Finalizar Pedido - Bilhete</h2>
+        
+        <p id="instrucoes-checkout" style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem;">
+            Preenche os teus dados para garantir a tua entrada.
+        </p>
+
+        <div id="notificacao-sucesso" style="display: none; text-align: center; max-width: 500px; margin: 0 auto;">
+            <div style="background: #00cc66; color: #fff; padding: 25px; border-radius: 6px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,204,102,0.3); margin-bottom: 25px;">
+                🔥 Compra Confirmada!<br>
+                <span id="texto-cliente-sucesso" style="font-size: 0.95rem; font-weight: normal; opacity: 0.9; display: inline-block; margin-top: 10px;"></span>
+            </div>
+            
+            <a href="index.html" class="btn btn-primary" style="display: inline-block; padding: 14px 30px; font-weight: bold; text-transform: uppercase; text-decoration: none; background-color: var(--neon-red); color: white; border-radius: 4px; box-shadow: 0 4px 15px rgba(255,0,51,0.3);">
+                Voltar à Página Inicial
+            </a>
+        </div>
+
+        <div class="card" id="caixa-checkout" style="padding: 20px; border: 1px solid var(--industrial-grey); box-sizing: border-box; width: 100%; background: #1a1a1f;">
+            <form id="form-checkout-direto">
+                
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label for="nome-cliente" style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted);">Nome Completo</label>
+                    <input type="text" id="nome-cliente" required placeholder="Ex: João Silva" style="width: 100%; padding: 12px; background: #1a1a1f; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; font-size: 0.95rem; box-sizing: border-box;">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label for="email-cliente" style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted);">E-mail para Envio</label>
+                    <input type="email" id="email-cliente" required placeholder="Ex: joao@email.com" style="width: 100%; padding: 12px; background: #1a1a1f; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; font-size: 0.95rem; box-sizing: border-box;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px; text-align: left;">
+                    <label for="metodo-pagamento" style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted);">Método de Pagamento</label>
+                    <select id="metodo-pagamento" style="width: 100%; padding: 12px; background: #1a1a1f; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; font-size: 0.95rem; box-sizing: border-box;">
+                        <option value="cartao">Cartão de Crédito</option>
+                        <option value="mbway">MB WAY</option>
+                        <option value="multibanco">Referência Multibanco</option>
+                    </select>
+                </div>
+
+                <div id="seccao-cartao" style="background: #1a1a1f; padding: 15px; border-radius: 6px; margin-bottom: 25px; border: 1px dashed var(--industrial-grey); box-sizing: border-box;">
+                    <p style="font-size: 0.85rem; text-transform: uppercase; color: var(--neon-red); margin-bottom: 15px; font-weight: bold;">Dados do Cartão de Crédito</p>
+                    
+                    <div class="form-group" style="margin-bottom: 15px; text-align: left;">
+                        <label for="num-cartao" style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;">Número do Cartão</label>
+                        <input type="text" id="num-cartao" inputmode="numeric" pattern="[0-9 ]*" placeholder="0000 0000 0000 0000" maxlength="19" style="width: 100%; padding: 10px; background: #0e0e11; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; box-sizing: border-box;">
+                    </div>
+
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 120px; text-align: left;">
+                            <label for="val-cartao" style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;">Validade</label>
+                            <input type="text" id="val-cartao" inputmode="numeric" placeholder="MM/AA" maxlength="5" style="width: 100%; padding: 10px; background: #0e0e11; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; text-align: center; box-sizing: border-box;">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 80px; text-align: left;">
+                            <label for="cvv-cartao" style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;">CVV</label>
+                            <input type="text" id="cvv-cartao" inputmode="numeric" placeholder="123" maxlength="3" style="width: 100%; padding: 10px; background: #0e0e11; border: 1px solid var(--industrial-grey); color: white; border-radius: 4px; text-align: center; box-sizing: border-box;">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-weight: bold; text-transform: uppercase; box-sizing: border-box; background-color: var(--neon-red); color: white; border: none; border-radius: 4px; cursor: pointer;">Confirmar e Pagar</button>
+            </form>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Grunge & Grime Festival. Todos os direitos reservados</p></footer>
+
+    <script>
+        const selectPagamento = document.getElementById('metodo-pagamento');
+        const seccaoCartao = document.getElementById('seccao-cartao');
+        const numCartao = document.getElementById('num-cartao');
+        const valCartao = document.getElementById('val-cartao');
+        const cvvCartao = document.getElementById('cvv-cartao');
+        const emailCampo = document.getElementById('email-cliente');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => { if(emailCampo) emailCampo.focus(); }, 300);
+        });
+
+        selectPagamento.addEventListener('change', function() {
+            if (this.value === 'cartao') {
+                seccaoCartao.style.display = 'block';
+                numCartao.required = true; valCartao.required = true; cvvCartao.required = true;
+            } else {
+                seccaoCartao.style.display = 'none';
+                numCartao.required = false; valCartao.required = false; cvvCartao.required = false;
+            }
+        });
+
+        document.getElementById('form-checkout-direto').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const nome = document.getElementById('nome-cliente').value;
+            const containerSucesso = document.getElementById('notificacao-sucesso');
+            const textoCliente = document.getElementById('texto-cliente-sucesso');
+            const caixaCheckout = document.getElementById('caixa-checkout');
+            const textoInstrucoes = document.getElementById('instrucoes-checkout');
+            
+            // Mensagem com "enviado por e-mail"
+            textoCliente.innerHTML = `Obrigado pela compra, ${nome}! O teu bilhete já foi emitido e enviado por e-mail.`;
+            
+            textoInstrucoes.style.display = 'none';
+            caixaCheckout.style.display = 'none';
+            containerSucesso.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

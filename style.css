@@ -1,0 +1,272 @@
+/* @import para fontes modernas e agressivas */
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Grotesk:wght@400;700&display=swap');
+
+:root {
+    --bg-dark: #0a0a0c;        /* Preto profundo para o fundo */
+    --bg-card: #16161a;        /* Cinzento escuro para os cartões */
+    --neon-red: #ff0033;       /* Vermelho vibrante do teu logótipo */
+    --industrial-grey: #4a4a4a;/* Cinzento industrial para detalhes */
+    --text-main: #ffffff;      /* Branco para leitura clara */
+    --text-muted: #a0a0a5;     /* Cinzento claro para textos secundários */
+    --font-display: 'Syncopate', sans-serif;
+    --font-sans: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header translúcido e moderno */
+header {
+    background: rgba(10, 10, 12, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--industrial-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, var(--neon-red), #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 30px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--neon-red);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after, nav a.active::after {
+    width: 100%;
+}
+
+nav a:hover, nav a.active {
+    color: var(--neon-red);
+    text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+}
+
+/* Hero Section para a Página Inicial */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    background: radial-gradient(circle at center, rgba(255, 0, 51, 0.15) 0%, rgba(0,0,0,0) 70%), 
+                linear-gradient(rgba(10,10,12,0.6), rgba(10,10,12,0.9)), 
+                url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+/* Área de Conteúdo Geral */
+.content {
+    flex: 1;
+    padding: 80px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.content h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+    position: relative;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.content h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 60px;
+    height: 4px;
+    background: var(--neon-red);
+}
+
+/* Grelhas de Conteúdo (Grid) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Cartões de Exibição (Preto, Vermelho e Cinzento) */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--industrial-grey);
+    padding: 35px;
+    border-radius: 8px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon-red);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 0, 51, 0.1);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--neon-red);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.tag-palco {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background-color: var(--industrial-grey);
+    padding: 5px 10px;
+    display: inline-block;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.tag-palco.vermelho {
+    background-color: var(--neon-red);
+}
+
+/* Botões robustos e industriais */
+.btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--text-main);
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--neon-red);
+    color: var(--text-main);
+    border: none;
+}
+
+.btn:hover {
+    background: var(--text-main);
+    border-color: var(--text-main);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Widget do Carrinho Flutuante */
+.cart-status {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--neon-red);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 4px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(255, 0, 51, 0.4);
+    display: none;
+    z-index: 1000;
+    cursor: pointer;
+    animation: slideUp 0.4s ease;
+}
+
+/* Animações */
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 20px rgba(255,0,51,0.2); }
+    100% { text-shadow: 0 0 40px rgba(255,0,51,0.6); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Rodapé */
+footer {
+    background: #050507;
+    border-top: 1px solid var(--industrial-grey);
+    text-align: center;
+    padding: 40px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: auto;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&G | Cartaz Oficial</title>
+    <!-- O ?v=121 força o Opera a limpar o cache do CSS antigo -->
+    <link rel="stylesheet" href="style.css?v=121">
+    
+    <!-- Garante o cabeçalho branco puro e corrige o alinhamento do grid -->
+    <style>
+        header .logo, 
+        header .logo div,
+        header nav a {
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        header nav a.active {
+            border-bottom: 2px solid #ff0033 !important;
+        }
+
+        /* Força os cartões do grid a centrar tudo o que têm lá dentro */
+        .grid {
+            justify-content: center !important;
+            align-content: center !important;
+        }
+        .card-artista {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            padding: 20px !important;
+        }
+        .foto-artista {
+            display: block !important;
+            margin: 0 auto !important;
+            object-fit: cover !important;
+            width: 100% !important;
+            max-width: 300px; /* Limita o tamanho para não esticar demasiado */
+            height: 300px !important; /* Mantém um quadrado perfeito no cartaz */
+            border-radius: 6px;
+        }
+        .info-artista {
+            width: 100% !important;
+            text-align: center !important;
+            margin-top: 15px !important;
+        }
+    </style>
+</head>
+<body>
+    <header style="
+        background-color: rgba(14, 14, 17, 0.95);
+        border-bottom: 1px solid var(--industrial-grey);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    ">
+        <div class="logo" style="font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;">GRUNGE & GRIME</div>
+        <nav style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="lineup.html" class="active">Line-up</a>
+            <a href="food.html">Food Court</a>
+            <a href="merch.html">Merch</a>
+            <a href="bilhetes.html">Bilhetes</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h2>Line-up Oficial</h2>
+        
+        <div class="grid">
+            <!-- Bloco 1 -->
+            <div class="card card-artista">
+                <img src="ecco2k.jpg" alt="Ecco2k" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Ecco2k</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="osamason.jpg" alt="Osamason" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Osamason</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="sematary.jpg" alt="Sematary" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Sematary</h3>
+                </div>
+            </div>
+
+            <!-- Bloco 2 -->
+            <div class="card card-artista">
+                <img src="fakemink.jpeg" alt="fakemink" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Fakemink</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="bladee.jpeg" alt="bladee" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Bladee</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="lucy-bedroque.jpg" alt="lucybedroque" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Lucy Bedroque</h3>
+                </div>
+            </div>
+
+            <!-- Bloco 3 -->
+            <div class="card card-artista">
+                <img src="bleood.jpg" alt="bleood" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Bleood</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="slayr.jpg" alt="Slayr" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Slayr</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="2hollis.jpg" alt="2hollis" class="foto-artista">
+                <div class="info-artista">
+                    <h3>2hollis</h3>
+                </div>
+            </div>
+
+            <!-- Bloco 4 -->
+            <div class="card card-artista">
+                <img src="prettifun.jpg" alt="Prettifun" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Prettifun</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="che.jpg" alt="Che" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Che</h3>
+                </div>
+            </div>
+
+            <div class="card card-artista">
+                <img src="feng.jpg" alt="Feng" class="foto-artista">
+                <div class="info-artista">
+                    <h3>Feng</h3>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Grunge & Grime Festival. Todos os direitos reservados</p></footer>
+</body>
+</html>

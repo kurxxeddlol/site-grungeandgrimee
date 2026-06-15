@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&G | Food Court</title>
+    <!-- O ?v=123 limpa a cache antiga do CSS no Opera -->
+    <link rel="stylesheet" href="style.css?v=123">
+    
+    <!-- Garante o cabeçalho branco puro nesta página e alinha as imagens -->
+    <style>
+        header .logo, 
+        header .logo div,
+        header nav a {
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        header nav a.active {
+            border-bottom: 2px solid #ff0033 !important;
+        }
+
+        /* Estilo para as imagens da comida ficarem quadradas e perfeitas */
+        .card {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+        }
+        .foto-comida {
+            width: 100% !important;
+            max-width: 260px !important; /* Aumentado para dar destaque ao quadrado */
+            height: 220px !important; /* Altura fixa para manter a proporção firme */
+            object-fit: cover !important;
+            border-radius: 6px !important; /* Imagens quadradas com cantos suaves */
+            border: 1px solid var(--industrial-grey);
+            margin-bottom: 10px !important;
+        }
+    </style>
+</head>
+<body>
+    <header style="
+        background-color: rgba(14, 14, 17, 0.95);
+        border-bottom: 1px solid var(--industrial-grey);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    ">
+        <div class="logo" style="font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;">GRUNGE & GRIME</div>
+        <nav style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="lineup.html">Line-up</a>
+            <a href="food.html" class="active">Food Court</a>
+            <a href="merch.html">Merch</a>
+            <a href="bilhetes.html">Bilhetes</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h2>Food court</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Combustível para aguentares o mosh pit do início ao fim.</p>
+        
+        <div class="grid">
+            <!-- Item 1 -->
+            <div class="card" style="padding: 25px;">
+                <img src="burger.jpg" alt="Heavy Burgers" class="foto-comida">
+                <h3 style="margin-top: 15px;">Heavy Burgers</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Hambúrgueres artesanais com carne premium, queijo derretido e molhos caseiros picantes. Opções vegetarianas disponíveis.</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="card" style="padding: 25px;">
+                <img src="pizza.jpg" alt="Industrial Pizza" class="foto-comida">
+                <h3 style="margin-top: 15px;">Industrial Pizza</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Fatias gigantes de pizza em forno de lenha. Massa alta, crocante e queijo a esticar para comer a correr entre concertos.</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="card" style="padding: 25px;">
+                <img src="bar.jpg" alt="Central Bar" class="foto-comida">
+                <h3 style="margin-top: 15px;">Drinks</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Cervejas oficiais do festival geladas, bebidas brancas, shots industriais e opções de sumos e água para hidratação.</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="card" style="padding: 25px;">
+                <img src="tacos.jpg" alt="Grime Tacos" class="foto-comida">
+                <h3 style="margin-top: 15px;">Grime Tacos</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Tacos mexicanos de receita rápida e explosiva. Carne desfiada picante, guacamole fresco e pico de gallo para comer à mão na correria do festival.</p>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="card" style="padding: 25px;">
+                <img src="coffee.jpg" alt="Overdrive Coffee" class="foto-comida">
+                <h3 style="margin-top: 15px;">Overdrive Coffee</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Café expresso duplo, lattes gelados artesanais para recuperar as forças e manter o foco nas maiores atuações da noite.</p>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="card" style="padding: 25px;">
+                <img src="donuts.jpg" alt="Glitch Donuts" class="foto-comida">
+                <h3 style="margin-top: 15px;">Glitch Donuts</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Donuts gigantes e fritos na hora com coberturas negras de chocolate, recheios de caramelo salgado e açúcar vítreo para dar aquele pico de energia doce.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Grunge & Grime Festival. Todos os direitos reservados</p></footer>
+</body>
+</html>

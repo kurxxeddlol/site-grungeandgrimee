@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&G | Merch</title>
+    <link rel="stylesheet" href="style.css?v=128">
+    
+    <style>
+        header .logo, 
+        header .logo div,
+        header nav a {
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        header nav a.active {
+            border-bottom: 2px solid #ff0033 !important;
+        }
+
+        .card-merch {
+            text-align: center !important;
+            padding: 45px !important;
+            max-width: 850px !important;
+            margin: 0 auto !important;
+        }
+        .content h2 {
+            font-size: 2.5rem !important;
+            margin-bottom: 35px !important;
+        }
+        .container-fotos-merch {
+            display: flex !important;
+            gap: 25px !important;
+            justify-content: center !important;
+            margin-bottom: 35px !important;
+            flex-wrap: wrap;
+        }
+        .bloco-foto-quadrada {
+            width: 300px;
+        }
+        .foto-merch-quadrada {
+            width: 300px !important;
+            height: 300px !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            border-radius: 6px !important;
+            border: 1px solid var(--industrial-grey) !important;
+            background: transparent !important;
+            display: block;
+        }
+        .card-merch h3 { font-size: 1.8rem !important; margin-top: 20px !important; }
+        .card-merch p { font-size: 1.1rem !important; line-height: 1.6 !important; }
+        .card-merch .price { font-size: 1.8rem !important; font-weight: bold !important; color: #ff0033 !important; display: block; margin: 20px 0; }
+        .card-merch .btn-primary { font-size: 1.2rem !important; padding: 15px 30px !important; font-weight: bold !important; letter-spacing: 1px !important; }
+    </style>
+</head>
+<body>
+    <header style="background-color: rgba(14, 14, 17, 0.95); border-bottom: 1px solid var(--industrial-grey); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;">
+        <div class="logo" style="font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;">GRUNGE & GRIME</div>
+        <nav style="display: flex; gap: 20px;">
+            <a href="index.html">Home</a>
+            <a href="lineup.html">Line-up</a>
+            <a href="food.html">Food Court</a>
+            <a href="merch.html" class="active">Merch</a>
+            <a href="bilhetes.html">Bilhetes</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h2>Merchandising Exclusivo</h2>
+        
+        <div class="grid" style="grid-template-columns: 1fr; justify-content: center;">
+            <div class="card card-merch">
+                <div class="container-fotos-merch">
+                    <div class="bloco-foto-quadrada">
+                        <img src="tshirt-frente.jpg" alt="Frente" class="foto-merch-quadrada">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; text-transform: uppercase;">Frente</p>
+                    </div>
+                    <div class="bloco-foto-quadrada">
+                        <img src="tshirt-tras.jpg" alt="Trás" class="foto-merch-quadrada">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; text-transform: uppercase;">Trás</p>
+                    </div>
+                </div>
+                
+                <h3>T-Shirt Oficial G&G 2026</h3>
+                <p style="max-width: 650px; margin: 0 auto 25px auto; color: var(--text-muted);">Algodão heavyweight premium branco e grafismo oficial à frente e nas costas.</p>
+                <span class="price">15.99€</span>
+                <a href="checkout-merch.html" class="btn btn-primary" style="text-decoration: none; display: block; text-align: center; max-width: 450px; margin: 0 auto;">Comprar T-Shirt</a>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Grunge & Grime Festival. Todos os direitos reservados</p></footer>
+</body>
+</html>
